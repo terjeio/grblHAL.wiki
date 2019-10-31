@@ -11,7 +11,7 @@ In order to stream GCode from a SDCard a number of features needs to be implemen
 
 All this is achieved by just temporarily changing function pointers...
 
-1 - 3 is implemented by adding a set of new system commands (`$`-commands). This is done by setting the ´hal.driver_sys_command_execute` function pointer to point to our system command parser. When the base parser comes across a system command it does not understand it will pass it too our function, we can then decide if it is a command we want to act upon. The pointer is set when the driver initializes the SD Card subsystem.
+1 - 3 is implemented by adding a set of new system commands \(`$`-commands\). This is done by setting the ´hal.driver_sys_command_execute` function pointer to point to our system command parser. When the base parser comes across a system command it does not understand it will pass it too our function, we can then decide if it is a command we want to act upon. The pointer is set when the driver initializes the SD Card subsystem.
 
 Our system command parser function:
 
@@ -64,22 +64,46 @@ static status_code_t sdcard_parse (uint_fast16_t state, char *line, char *lcline
 }
 ```
 
-Our fuction will be called with two versions of the system command, one uppercased with spaces removed \(`line`\) and one with no changes applied \(`lcline`\). Since filenames may contain spaces and the filing system selected may be case snsitive we choose to use the `lcline` when handling filenames.
+Our fuction will be called with two versions of the system command, one uppercased with spaces removed \(`line`\) and one with no changes applied \(`lcline`\). Since filenames may contain spaces and the filing system selected may be case sensitive we choose to use the `lcline` version when handling filenames.
 
-#### New system commands
+#### New system commands and reading data from the SD Card
 
 `$FM` - mount the SD Card  
 `$F` - list files and directories recursively  
 `$F=<filename` - open a file and start reading from it  
 
-The function pointer magic happens when a `$F=<filename` command is issued. If the file is valid the current function pointers for stream handling is saved away - we need them later to restore normal operation when the job is complete. The input stream is then "redirected" to our function by changing the pointer to point to our function that reads data from the file.
+The function pointer magic happens when a `$F=<filename` command is issued. If the file is valid the current function pointers for stream handling is saved away - we need them later to restore normal operation when the job is complete. The input stream is then "redirected" to our function `sdcard_read` by changing the pointer `hal.stream.read` to point to our function. The main protocol loop calls the function pointed to by `hal.stream.read` when reading data from the input stream, it has no idea about where the data is coming from \(and it does not need to know either\).
 
 Every character read from a input stream passes through the function pointed to by `hal.stream.enqueue_realtime_command`, this strips out real-time commands and submits them to be handled by the core state-machine. When reading data from the SD Card we still want the real-time input from the original stream to be handled normally \(allowing reset, feed-hold etc.\) but any other input should be discarded.
 This is achieved by redirecting `hal.stream.enqueue_realtime_command` to our function `drop_input_stream`, this calls the original we saved away and returns true to the original caller - indicating all characters should be thrown away \(after real-time commands has been picked off\):
 
 ```
-```
+// Read a character from the SD Card file
+static int16_t sdcard_read (void)
+{
+    int16_t c = -1;
 
+    if(file.eol == 1)
+        file.line++;
+
+    if(file.handle) {
+
+        if(sys.state == STATE_IDLE || (sys.state & (STATE_CYCLE|STATE_HOLD)))
+            c = file_read();
+
+        if(c == -1) { // EOF or error reading or grbl problem
+            file_close();
+            if(file.eol == 0) // Return newline if line was incorrectly terminated
+                c = '\n';
+        }
+
+    } else if(sys.state == STATE_IDLE)
+        sdcard_end_job();
+
+    return c;
+}
+
+```
 ```
 // Drop input from current stream except realtime commands
 ISR_CODE bool drop_input_stream (char c)
@@ -92,7 +116,7 @@ ISR_CODE bool drop_input_stream (char c)
 
 ### Error handling
 
-All status codes from handling input in the main protocol loop is passed over the `hal.report.status_message` function pointer before beeing sent to the output stream. By readirecting this to our own function `trap_status_report` we can then check if any error occured when the last line read from the SD Card was processed:
+All status codes from handling input in the main protocol loop is passed over the `hal.report.status_message` function pointer before beeing sent to the output stream. By redirecting this to our own function `trap_status_report` we can then check if any error occured when the last line read from the SD Card was processed:
 
 ```
 void trap_status_report (status_code_t status_code)
@@ -101,7 +125,6 @@ void trap_status_report (status_code_t status_code)
         char buf[50];
         sprintf(buf, "error:%d in SD file at line %d\r\n", (uint8_t)status_code, file.line);
         hal.stream.write(buf);
-
         sdcard_end_job();
     }
 }
@@ -135,7 +158,7 @@ void trap_feedback_message (message_code_t message_code)
 }
 ```
 
-We call the original report function so that the GCode sender is also aware of any feedback.
+We call the original report function so that the GCode sender is also made aware of any feedback.
 
 ### Manual tool change
 
@@ -179,7 +202,7 @@ static void sdcard_end_job (void)
 
 ### Reset during streaming
 
-Reset during streaming is handled via code in the driver that is called on a reset. A reset message is issued if the SD Card was streaming while a job was active and the file is closed and the function pointers changer are restored to their original values:
+Reset during streaming is handled via code in the driver that is called on a reset. A reset message is issued if the SD Card was streaming while a job was active, the file is closed and the function pointers changed are restored to their original values:
 
 ```
 void sdcard_reset (void)
