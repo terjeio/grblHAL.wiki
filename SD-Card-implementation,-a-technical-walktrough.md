@@ -78,6 +78,9 @@ Every character read from a input stream passes through the function pointed to 
 This is achieved by redirecting `hal.stream.enqueue_realtime_command` to our function `drop_input_stream`, this calls the original we saved away and returns true to the original caller - indicating all characters should be thrown away \(after real-time commands has been picked off\):
 
 ```
+```
+
+```
 // Drop input from current stream except realtime commands
 ISR_CODE bool drop_input_stream (char c)
 {
@@ -192,7 +195,7 @@ void sdcard_reset (void)
 
 ### Conclusion
 
-Function pointers provides a clean and flexible way of extending functionality, this without a single change to the core. No maze of `#define` and corresponding `#if #then #else` statements possibly resulting in both overhead and unreadable/hard to maintain spaghetti code.
+Function pointers provides a clean and flexible way of extending functionality, this without a single change to the core. No maze of `#define` and corresponding `#if or #ifdef #else #endif` statements possibly resulting in both overhead and unreadable/hard to maintain spaghetti code.
 
 ***
 
