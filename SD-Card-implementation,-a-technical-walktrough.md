@@ -9,7 +9,7 @@ In order to stream GCode from a SDCard a number of features needs to be implemen
 5. Proper error handling needs to be implemented
 6. If manual tool hange is to be supported it must be possible to suspend a running job
 
-All this is achieved by just temporarily chhanging function pointers...
+All this is achieved by just temporarily changing function pointers...
 
 1 - 3 is implemented by adding a set of new system commands (`$`-commands). This is done by setting the ´hal.driver_sys_command_execute` function pointer to point to our system command parser. When the base parser comes across a system command it does not understand it will pass it too our function, we can then decide if it is a command we want to act upon. The pointer is set when the driver initializes the SD Card subsystem.
 
