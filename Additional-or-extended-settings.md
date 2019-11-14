@@ -136,30 +136,51 @@ Force grbl to enter alarm mode on startup. Replaces #define FORCE_INITIALIZATION
 $66=\<boolean\> : default 0 (off).  
 Require homing sequence to be executed at startup\(?\). Replaces #define HOMING_INIT_LOCK.
 
-$70=\<n\> : default 0, range 0 - 4 \(driver dependent\).  
-Input stream selection:  
+#### Network settings:
+
+$70=\<mask\> : default value driver dependent.  
+Network Services:  
 <pre>
-0: Serial (default)  
-1: Bluetooth  
-2: Ethernet  
-3: WiFi  
-4: SD Card (?)  
+Bit 0: Telnet  
+Bit 1: Websocket  
+Bit 2: HTTP  
+Bit 3: mDNS
+Bit 4: SSDP
 </pre>
 
-$71=\<string\> : max 64 characters, default empty.  
-WiFi SSID.
- 
-$72=\<string\> : max 32 characters, default empty.  
-WiFi password.
-
-$73=\<n\> : Default 23, range 1 - 65535.  
-WiFi port number listening for incoming connections.
-
-$74=\<string\> : max 32 characters, default "GRBL".  
+$71=\<string\> : max 32 characters, default "GRBL".  
 Bluetooth device name.
 
-$75=\<string\> : max 32 characters, default "GRBL serial port".  
+$72=\<string\> : max 32 characters, default "GRBL serial port".  
 Bluetooth service name.
+
+$73=\<n\> : Wifi Mode.  
+<pre>
+0: NULL  
+1: STA - Station  
+2: AP - Access Point  
+3: APSTA - Access Point + Station
+</pre>
+
+$74=\<n\> : max 64 characters, default typically empty.  
+WiFi STA \(Station\) SSID.
+ 
+$75=\<string\> : max 32 characters, default typically empty.  
+WiFi STA \(Station\) password.
+
+$76=\<string\> : max 64 characters, default typically provided by driver.  
+WiFi AP \(Access Point\) SSID.
+ 
+$77=\<string\> : max 32 characters, default typically provided by driver. If blank then AP is "Open".  
+WiFi AP \(Access Point\) password.
+
+$78=\<string\> : max 3 characters, default empty.  
+WiFi AP Country \(Access Point\).
+
+$79=\<n\> : Default 0, range 0-11.  
+WiFi AP Channel \(Access Point\) password.
+
+#### PID (closed loop control) settings
 
 $80=\<float\> : default driver dependent.  
 Spindle PID regulator proportional gain. Usage is driver dependent.
@@ -184,3 +205,48 @@ Spindle synced motion PID regulator integral gain. Usage is driver dependent.
 
 $92=\<float\> : default driver dependent.  
 Spindle synced motion PID regulator derivative gain. Usage is driver dependent.
+
+#### Network interface settings:
+
+Up to three network interfaces can be configured using these settings \(driver dependent\).  
+Replace the `x` in the setting id with 0, 1 or 2 according to which interface to configure:
+
+0: Usually WiFi Station or Ethernet interface.  
+1: Usually WiFi Access Point interface.  
+2: Usually Ethernet interface if three interfaces is available.
+
+Refer to driver documentation for actual interface assignments.
+
+$3x0=\<string\> : max 32 characters, default value driver dependent.  
+Hostname.
+
+$3x1=\<n\> : Interface IP address, default value driver dependent.  
+IPv4 or IPv6 address, up to 16 octets. May hold IPv4 address as either binary or text.
+
+$3x2=\<n\> : Interface gateway address, default value driver dependent.  
+IPv4 or IPv6 address, up to 16 octets. May hold IPv4 address as either binary or text.
+
+$3x3=\<n\> : Interface netmask, default value driver dependent.  
+IPv4 or IPv6 address, up to 16 octets. May hold IPv4 address as either binary or text.
+
+$3x3=\<n\> : Interface netmask, default value driver dependent.  
+IPv4 or IPv6 address, up to 16 octets. May hold IPv4 address as either binary or text.
+
+$3x4=\<n\> : IP Mode, default value driver dependent. May be fixed \(unchangeable\).  
+<pre>
+0: Static address.
+1: DHCP supplied address.
+2: Auto IP.
+</pre>
+
+$3x5=\<n\> : Telnet port, default value 23. Range 1 - 65536.   
+Port for serial communication, may be telnet protocol or a simple socket stream.
+
+$3x6=\<n\> : HTTP port, default value 80. Range 1 - 65536.   
+Web server port.
+
+$3x7=\<n\> : Websocket port, default value 81. Range 1 - 65536.   
+Port for two way communication, typically with web browser. Usually used for serial communication by grbl.
+
+---
+2019-11-14
