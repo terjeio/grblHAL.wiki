@@ -20,11 +20,11 @@ Many of the configuration settings done by modifying #define statements in the s
 
 ### Workaround
 
-A new conditional compilation statement `COMPATIBILITY_LEVEL` has been added to [config.h](https://github.com/terjeio/grblHAL/blob/master/GRBL/config.h) in order to increase backwards compatibility with grbl 1.1.
+A new conditional compilation statement `COMPATIBILITY_LEVEL` has been added to [config.h](https://github.com/terjeio/grblHAL/blob/master/grbl/config.h) in order to increase backwards compatibility with grbl 1.1.
 
 `COMPATIBILITY_LEVEL 1` - this disables some extensions such as manual tool change support and makes GrblHAL report itself as `Grbl 1.1...` instead of `GrblHAL 1.1...`
 
-`COMPATIBILITY_LEVEL 2` - in addtion to level 1 this disables new `$$`-settings as well (not yet published). Change `#define` statements in [defaults.h](https://github.com/terjeio/grblHAL/blob/master/GRBL/defaults.h) to set default values for these instead.
+`COMPATIBILITY_LEVEL 2` - in addtion to level 1 this disables new `$$`-settings as well (not yet published). Change `#define` statements in [defaults.h](https://github.com/terjeio/grblHAL/blob/master/grbl/defaults.h) to set default values for these instead.
 
 `COMPATIBILITY_LEVEL 10` - in addition to levl 2 this disables support for extra coordinate systems (G59.1, G59.2 and G59.3) as well as some `$G` report extensions (not yet published).
 
