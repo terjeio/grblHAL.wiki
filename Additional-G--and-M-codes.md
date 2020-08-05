@@ -3,6 +3,7 @@ New G- and M-codes is generally implemented according to the LinuxCNC specificat
 #### Codes available for all drivers and configurations
 
 ```
+G5  - cubic spline
 G50 - Reset scaling (not LinuxCNC)
 G51 - Scale axes (not LinuxCNC)
 G73 - Drilling cycle, chip breaking
@@ -15,8 +16,8 @@ G98,G99 - Canned cycle return level
 #### Codes available in Lathe Mode, requires driver and hardware (encoder) support
 
 ```
-G7 - Lathe diameter mode
-G8 - Lathe radius mode
+G7  - Lathe diameter mode
+G8  - Lathe radius mode
 G33 - Spindle synchronized motion
 G76 - Threading cycle
 G95 - Feed rate mode, units per revolution
@@ -36,10 +37,19 @@ M6 - Tool change
 M61 - Set current tool
 ```
 
-#### Codes available if driver supports manual tool change
+#### Codes available if driver supports manual tool change or ATC
 
 ```
 M6 - Tool change
+```
+
+#### Codes available if driver supports them
+
+```
+M62-M65 - Digital Output Control
+M66 - Wait on Input
+M67 - Analog Output, Synchronized
+M68 - M68 Analog Output, Immediate
 ```
 
 **NOTE:** use the new codes with caution, they have not undergone extensive testing!

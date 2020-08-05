@@ -7,11 +7,16 @@ Datatypes:
 <axis mask> = bitmask where bit 0 = X, 1 = Y, 2 = Z, 3 = A...
 <coolant mask> = bitmask where bit 0 = flood, 1 = mist
 <spindle mask> = bitmask where bit 0 = spindle on, 1 = spindle ccw
-<control mask> = bitmask where bit 0 = reset, 1 = feed hold, 2 = cycle start, 3 = safety door, 4 = block delete, 5 = stop disable
+<control mask> = bitmask where bit 0 = reset, 1 = feed hold, 2 = cycle start, 3 = safety door, 4 = block delete, 5 = stop disable, 6 = e-stop, 7 = probe connected
+<report mask> = bitmask where bit 0 = machine_position, 1 = buffer_state, 2 = line_numbers, 3 = feed_speed, 4 = pin_state, 5 = work_coord_offset, 6 = overrides, 7 = probe_coordinates, 8 = sync_on_wco_change, 9 = parser_state, 10 = alarm_substate
 ```
+
+$10=\<report mask\> default from `INVERT_CONTROL_PIN_MASK`.
 
 $14=\<control mask\> default from `INVERT_CONTROL_PIN_MASK`.  
 Invert control input signals.
+
+Bits 4 - 7 cannot be set with $14 when COMPATIBILITY_LEVEL > 1 or the driver does not support the input. 
 
 $15=\<coolant mask\> default from `INVERT_COOLANT_FLOOD_PIN` and `INVERT_COOLANT_MIST_PIN`.  
 Invert coolant output signals.
@@ -25,7 +30,7 @@ Disable control signal pullup, replaces `#define DISABLE_CONTROL_PIN_PULL_UP`.
 $18=\<axis mask\> default from `DISABLE_LIMIT_PINS_PULL_UP_MASK`.  
 Disable limit signals pull up, replaces `#define DISABLE_LIMIT_PIN_PULL_UP`.
 Driver may apply pull down instead.
- 
+
 $19=\<boolean\> default from `DISABLE_PROBE_PIN_PULL_UP`  
 Disable probe pull up.
 Driver may apply pull down instead.
@@ -34,10 +39,10 @@ $21=\<mask\>
 Changed from original boolean for enabling hard limits.  
 ```
 bit0 - enable hard limits.  
-bit1 - enable strict mode when hard limits enabled
+bit1 - enable strict mode when hard limits enabled, this bit cannot be changed when COMPATIBILITY_LEVEL > 1.
 ```
 
-`bit 1` replaces `#define CHECK_LIMITS_AT_INIT`.  
+`bit 1` default to `#define CHECK_LIMITS_AT_INIT` setting.  
 __NOTE:__ In strict mode switches will also be checked when `$X` is issued, if still engaged `error 45` will be reported. Homing is still possible, but for `$X` to work limit switches has to be disengaged or overridden.
 
 $28=\<float\> default from `DEFAULT_G73_RETRACT`.
@@ -133,7 +138,7 @@ Disable laser during hold. Replaces #define DISABLE_LASER_DURING_HOLD.
 $64=\<boolean\> : default 0 (off).  
 Force grbl to enter alarm mode on startup. Replaces #define FORCE_INITIALIZATION_ALARM.
 
-$66=\<boolean\> : default 0 (off).  
+$65=\<boolean\> : default 0 (off).  
 Require homing sequence to be executed at startup\(?\). Replaces #define HOMING_INIT_LOCK.
 
 #### Network settings:
@@ -248,5 +253,39 @@ Web server port.
 $3x7=\<n\> : Websocket port, default value 81. Range 1 - 65536.   
 Port for two way communication, typically with web browser. Usually used for serial communication by grbl.
 
+#### Spindle related settings:
+
+$340=\<n\> : Spindle at speed tolerance, default 0 percent.  
+Available for drivers and plugins that supports spindle at speed functionality.
+If set to a value > 0 then alarm 14 will be issued if the spindle speed is not within tolerance during a timeout delay.
+The timeout delay defaults to 4 seconds and is currently set from the `SAFETY_DOOR_SPINDLE_DELAY` symbol.
+
+#### Manual tool change settings:
+
+Available for drivers that supports [manual tool change](Manual,-semi-automatic-and-automatic-tool-change.md). Requires machine to be homed.
+The controlled point \(tool tip\) will be moved to the original position after touch off for modes 1 - 3.
+
+`$TPW` command is a shorthand for `T`ool `P`robe `W`orkpiece. This command is only available in mode 1 and 2 and when a tool change is pending.
+
+$341=\<n\> : Manual tool change mode, default value 0.
+<pre>
+0: Normal. Manual tool change and touch off via jogging.
+1: Manual touch off. Initial move to linear axis home position for tool change, manual or automatic touch off with $TPW command.
+2: Manual touch off @ G59.3. Initial move to linear axis home position then to G59.3 position for tool change, manual or automatic touch off with $TPW command.
+3: Manual touch off @ G59.3. Initial move to linear axis home position for tool change then to G59.3 position for automatic touch off.
+</pre>
+
+_Note:_ Mode 1 and 2 requires initial tool offset set when `$TPW` command is used for touch off. In mode 2 a successful touch off will automatically 
+_Note:_ Mode 3 requires initial tool offset set. 
+
+$342=\<n\> : Probing distance, default 30 mm.  
+Used in mode 1 and 2 when `$TPW` command is issued and in mode 3.  
+
+$343=\<n\> : Probing slow feed rate, default 25 mm/min.  
+Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an accurate tool offset.  
+
+$344=\<n\> : Probing seek feed rate, default 200 mm/min.  
+Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an initial tool offset. If successful tool is backed off a bit and probing is redone with the slow feed rate from $343.  
+
 ---
-2019-11-14
+2020-08-05
