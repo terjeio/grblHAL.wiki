@@ -1,42 +1,81 @@
-### Compiling GrblHAL
+## Compiling GrblHAL
 
-__NOTE:_= this information is only partly relevant for the master branch. Setting compile time options via the IDE or compiler command line is currently only available for the test branch.
+__NOTE:__ this information is only partly relevant for the master branch:
+* Setting compile time options via the IDE or compiler command line is currently only available for the test branch.  
+* Importing grblHAL as a Arduino library is currently only available for the test branch.
 
-#### Compile time configuration
+### Preparation
 
-The configuration scheme has been updated to make it simpler and to allow the use of makefiles/compiler symbol definitions to select options.
+Since a lot of code is shared between the different drivers a bit of copying of files is needed before a driver project is imported into the IDE.
+
+* Download the grblHAL code \(and unpack if as a .zip file\) to somewhere, if for an Eclipse based IDE typically outside your project workspace.
+
+* Copy the contents of the root _`grbl`_ folder to the _`grbl`_ folder inside the folder for the driver you have chosen.
+
+* Copy the contents of the relevant plugins folders to the corresponding folders inside the folder for the driver you have chosen. Only the plugins you want to enable are needed. Do _not_ copy plugin folders that do not have a corresponding driver folder!
+
+### Compile time configuration
+
+Note that changing the configuration files after a driver is loaded into the IDE must be done by editing the files in their new location.
+
+For Eclipse based IDEs this can be done by opening the files from the _Project Explorer_ and edit them in the in-built editor.  
+For the Arduino IDEs this is a bit more involved as the files cannot be seen from the in-built editor. See below for where they can be found. 
 
 Files involved are:
 
-* _my_machine.h_ - for driver specific options such as which board to compile for and for enabling driver features. Note that a few drivers do have this file available.
-* _grbl/config.h_ - for options common to all drivers.
+* _`my_machine.h`_ - for driver specific options such as which board to compile for and for enabling driver features. Note that a few drivers do not have this file available.
+* _`grbl/config.h`_ - for options common to all drivers.
 
-These two are normally the files most end users need to modify, at least _my_machine.h_ should be checked and possibly be changed for the board map to use.
+These two are normally the files most end users need to modify, at least _`my_machine.h`_ should be checked and possibly be changed for the board map to use.
 
-* _*\_map.h_ - for board pin assignments etc. 
+* _`*_map.h`_ - files for board pin assignments etc. 
 
 These files should normally not be changed by end users, it is recommended to to create a new one instead should the need arise.
 
-* _driver.h_ - used for driver specific options, handles the selected options in _my_machine.h_ or from compiler command line options.
-* _grbl/grbl.h_ - used for basic settings. Changing settings in this file may break senders.
-* _grbl/defaults.h_ - for default values for the `$<n>` settable options. Do not change these unless adding new settings. Override in _grbl/config.h_ instead or use `$<n>` commands at run time to set values.
+* _`driver.h`_ - used for driver specific options, handles the selected options in _`my_machine.h`_ or from compiler command line options.
+* _`grbl/grbl.h`_ - used for basic settings. Changing settings in this file may break senders.
+* _`grbl/defaults.h`_ - for default values for the `$<n>` settable options. Do not change these unless adding new settings. Override in _`grbl/config.h`_ instead or use `$<n>` commands at run time to set values.
 
 These files should normally not be changed by end users.
 
-#### Arduino IDE
+### Arduino IDE
 
-To be completed.
+__NOTE:__ Before starting, delete prior GrblHAL library installations from the Arduino IDE. Otherwise, you'll have compiling issues!  
 
-#### Eclipse based IDE
+On a Mac, Arduino libraries are located in _`~/My Documents/Arduino/libraries/`_.  
+On Windows, it's in My Documents\Arduino\libraries. On Linux (Ubuntu), it's in _`/usr/share/arduino/libraries`_
+
+In the examples below replace _xxx_ with the driver name you want to compile for.  
+
+1. Launch the Arduino IDE
+
+* Make sure you are using the most recent version of the Arduino IDE!
+
+2. Load the selected _`grblHAL_xxx`_ folder into the Arduino IDE as a Library.
+
+* Select the _Sketch > Include Library > Add .ZIP Library_ menu. _Add .ZIP Library_ supports both a .ZIP file or a folder. In our case, there is no .ZIP file.
+
+You can confirm that the library has been added by checking the _File > Examples_ menu, scroll to the bottom of the list where you should see _grblHAL for xxx_.  
+__IMPORTANT:__ Select the _`grblHAL_xxx`_ folder inside the driver folder, which only contains the source files and an example directory.
+If you accidentally select the .zip file or the wrong folder, you will need to navigate to your Arduino library, delete the mistake, and re-do Step 2.
+
+3. Open the GrblHAL_xxx_Upload example.
+
+* Select _File > Examples > GrblHAL for xxx > GrblHAL_xxx_Upload_.  
+
+4. Compile and upload Grbl to your Arduino.
+
+* Connect your board to your computer.
+Make sure your board is set to the correct one in the _Tools > Board: xxx_ menu and the port is selected correctly by _Tools > Port_.
+
+Select the _Skecth > Upload_ menu, and grblHAL should compile and flash to your board!
+
+### Eclipse based IDE
 
 The STM32F4xx driver is used in the example below, substitute this with your choice of driver. Note that there may be slight differences between the different IDEs in how this is done.
 
-* Download the grblHAL code \(and unpack if as a .zip file\) to somewhere outside the project workspace.
-* Copy the content of the root _grbl_ folder to _drivers/STM32F4xx/grbl_.
-* Copy the content of any plugin folders to the corresponding driver plugin folder.  
-There is no need for this if plugins are not needed. 
 * In the STM32CubeIDE select _File > Import > General > Existing projects into workspace_.
-* Select your drivers/STM32F4xx folder for _Select root directory_.
+* Select your _`drivers/STM32F4xx`_ folder for _Select root directory_.
 * Check _Copy projects into workspace_ if you want it added to your current workspace. It is recommended that you do so.
 * Click _Finish_.
 * Right click the project and select _Build project_ to build.
@@ -58,8 +97,7 @@ _Apply and Close_ and then rebuild - there is no need to change source files if 
 __Note:__ All options in _grbl/config.h_ can also be set like this.  
 __Note:__ Do _not_ change or delete existing symbols unless told so in the driver ReadMe.
 
-
 ![STM32 Symbols](images/STM32_Symbols.png)
 
 ---
-2020-08-23
+2020-08-24
