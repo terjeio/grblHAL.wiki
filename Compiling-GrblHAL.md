@@ -8,7 +8,7 @@ __NOTE:__ this information is only partly relevant for the master branch:
 
 Since a lot of code is shared between the different drivers a bit of copying of files is needed before a driver project is imported into the IDE.
 
-* Download the grblHAL code \(and unpack if as a .zip file\) to somewhere, if for an Eclipse based IDE typically outside your project workspace.
+* Download the grblHAL code \(and unpack if as a .zip file\) to somewhere, if for an Eclipse based IDE typically outside your project workspace - if for Arduino it _has to be_ somewhere outside of your sketchbook folder.
 
 * Copy the contents of the root _`grbl`_ folder to the _`grbl`_ folder inside the folder for the driver you have chosen.
 
@@ -26,7 +26,7 @@ Files involved are:
 * _`my_machine.h`_ - for driver specific options such as which board to compile for and for enabling driver features. Note that a few drivers do not have this file available.
 * _`grbl/config.h`_ - for options common to all drivers.
 
-These two are normally the files most end users need to modify, at least _`my_machine.h`_ should be checked and possibly be changed for the board map to use.
+These two are normally the files most end users need to modify, at least _`my_machine.h`_ should be checked and possibly changed for which board map to use.
 
 * _`*_map.h`_ - files for board pin assignments etc. 
 
@@ -100,4 +100,4 @@ __Note:__ Do _not_ change or delete existing symbols unless told so in the drive
 ![STM32 Symbols](images/STM32_Symbols.png)
 
 ---
-2020-08-24
+2020-08-26
