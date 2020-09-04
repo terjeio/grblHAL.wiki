@@ -1,9 +1,5 @@
 ## Compiling GrblHAL
 
-__NOTE:__ this information is only partly relevant for the master branch:
-* Setting compile time options via the IDE or compiler command line is currently only available for the test branch.  
-* Importing grblHAL as a Arduino library is currently only available for the test branch.
-
 ### Preparation
 
 Since a lot of code is shared between the different drivers a bit of copying of files is needed before a driver project is imported into the IDE.
