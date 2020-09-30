@@ -1,7 +1,7 @@
 ### Manual, semi-automatic and automatic tool change
 ---
 
-The grblHAL has core support for tool change functionality via `M6`. Manual or semi-automatic tool change options are available when the driver and the sender supports the tool change protocol extension. Automatic tool change (ATC) mode requires driver support and is fully transparent to the sender.
+grblHAL has core support for tool change functionality via `M6`. Manual or semi-automatic tool change options are available when the driver and the sender supports the [tool change protocol](Manual-tool-change-protocol) extension. Automatic tool change (ATC) mode requires driver support and is fully transparent to the sender.
 
 #### Tool change modes:
 
@@ -33,11 +33,5 @@ __Note:__ Automatic touch off mode and the `$TPW` command requires an initial to
 
 `$TPW` command is a shorthand for `T`ool `P`robe `W`orkpiece. This command is only available in mode 1 and 2 and is used to start a probing sequence in order to change the dynamic tool offset for the new tool. It requires a tool length sensor of some form, typically on the workpiece itself.
 
-#### Protocol extension:
-
-When a `M6` command is executed by grblHAL it will change its state to `Tool` and suspend processing of subsequent commands. It will then wait for a tool change acknowledge from the sender \(real time command `0xA3`\). When the sender sends the acknowledge it has to suspend sending new commands from any running gcode program, enable jogging and allow setting the linear axis offset after touch off.
-
-When the tool change acknowledge is received by grblHAL it will make a copy of the current input stream buffer, flush it and accept new commands. Motion commands except jogging is not allowed and will return error 40 as long as the tool change is pending. When the tool change is completed a cycle start command is issued by the sender \(or via the cycle start control signal\) upon which the saved buffer will be reinstated and normal processing restored.
-
 ---
-2020-09-29
+2020-09-30

@@ -1,11 +1,8 @@
 #### Realtime report:
 
-`Status[:Substatus]|<WPos:|MPos:><axis positions>[|Bf:<block buffers free>,<RX characters free>][|PN:<signals>][|WCO:<axis offsets>][|WCS:G<coordinate system>][|Ov:<overrides>][|A:<coolant and spindle status letters>[|MPG:<0|1>][|H:<0|1>[,<axis bitmask>]][|D:<0|1\>][|Sc:<axisletters>][|TLR:<0|1>]`
+`Status[:Substatus]|<WPos:|MPos:><axis positions>[|Bf:<block buffers free>,<RX characters free>][|PN:<signals>][|WCO:<axis offsets>][|WCS:G<coordinate system>][|Ov:<overrides>][|A:<coolant and spindle status letters>[|MPG:<0|1>][|H:<0|1>[,<axis bitmask>]][|D:<0|1>][|Sc:<axisletters>][|TLR:<0|1>]`
 
-New status, `Tool`, for manual tool change, driver dependent.
-If supported the `NEWOPT:` report contains `TC` \(see below\) and a `M6` triggers the new state, if not `M6` returns error as before.
-After the sender application receives a `Tool` state report it should suspend sending further blocks and acknowledge by sending `0xA3 (CMD_TOOL_ACK)`. grblHAL will then switch to a secondary input buffer allowing jogging commands etc, this until a cycle start is issued. Upon receiving the cycle start command grblHAL will revert to the primary input buffer and resume normal processing.  
-__NOTE:__ currently state is not saved/restored so spindle stop/start etc. needs to be added to the gcode. No motion commands except jogging is allowed in `Tool` state.
+New status, `Tool`, for manual tool change using the new [tool change protocol](Manual-tool-change-protocol).
 
 Optional substatuses can be added to some statuses depending on `$10` setting flags.
 

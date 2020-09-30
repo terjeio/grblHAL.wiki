@@ -41,7 +41,10 @@ M61 - Set current tool
 
 ```
 M6 - Tool change
+M61 - Set current tool
 ```
+
+The sender has to support the new [tool change protocol](Manual-tool-change-protocol) if manual tool change is to be used. If not `M6` commands should be handled by the sender or stripped out.
 
 #### Codes available if driver supports them
 
@@ -54,4 +57,7 @@ M68 - M68 Analog Output, Immediate
 
 **NOTE:** use the new codes with caution, they have not undergone extensive testing!
  
-**NOTE:** the HAL has entry points for driver specific M-codes and setting handling, this makes it fairly easy to extend GrblHAL - this without changing the core code.
+**NOTE:** the HAL has entry points for driver specific M-codes and setting handling, this makes it fairly easy to extend grblHAL - this without changing the core code.
+
+---
+2020-09-30

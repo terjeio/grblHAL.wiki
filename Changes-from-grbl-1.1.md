@@ -2,29 +2,26 @@ A number of changes/extensions has been made to GrblHAL over grbl 1.1, some of w
 
 Out of the box these are:
 
-* Error handling
-
+* Error handling  
 When a GCode results in an error this will persist for all subsequent GCodes processed until a reset or system command ($ command) is issued. This change is for reducing the risk of dangerous moves following the error.
 
-* Tool changes
+* Tool changes  
+grblHAL can handle tool changes natively if the sender supports the new [tool change protocol](Manual-tool-change-protocol). A number of [tool change modes](Manual,-semi-automatic-and-automatic-tool-change) are available if it does.
 
-Some drivers supports manual tool change with manual jogging for resetting Z-axis zero. This requires the sender to respond to a new state and to cancel that after the tool change procedure is complete.
+* Homing  
+grblHal keeps track of which axes has been homed and reports the published "Home" status during homing (grbl 1.1 does not). If homing is enabled and set as required on startup it is no longer possible to continue after a reset if homing fails. grblHAL will reissue the homing required message until homing is successful. Optional manual homing is also possible, this does not require homing switches and can be useful for homing a rotary axis.
 
-* Homing
-
-GrblHal keeps track of which axes has been homed and reports the published "Home" status during homing (grbl 1.1 does not). If homing is enabled and set as required on startup it is no longer possible to continue after a reset if homing fails. GrblHAL will reissue the homing required message until homing is successful.
-
-* Control and limit switches
-
+* Control and limit switches  
 For safety reasons the default configuration is for normally closed switches (NC).
 
-* Reset input
-
+* Reset input  
 For safety reasons this must be deasserted, i.e. connected to ground if the default configuration is used. If not error 18 will be returned and operation is not possible.
 
-* New settings
-
+* New settings  
 Many of the configuration settings done by modifying #define statements in the source code has been made available as `$xx`settings to make it easier for the end-user to configure the behaviour. This may break some senders.
+
+* Other useful stuff  
+If soft limits are enabled and a rotary axis is in use for which it is not desirable to apply soft limits then this can be avoided by setting the maximum travel length to 0. This will disable soft limits for that axis.
 
 ### Workaround
 
@@ -39,3 +36,6 @@ A new conditional compilation statement `COMPATIBILITY_LEVEL` has been added to 
 See [Compatiblity levels](Compatibility-level) for further details.
 
 Changes will be made to this workaround if required.
+
+---
+2020-09-30

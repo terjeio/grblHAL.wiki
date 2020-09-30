@@ -262,7 +262,7 @@ The timeout delay defaults to 4 seconds and is currently set from the `SAFETY_DO
 
 #### Manual tool change settings:
 
-Available for drivers that supports [manual tool change](Manual,-semi-automatic-and-automatic-tool-change.md). Requires machine to be homed.
+Available for drivers that supports [manual tool change](Manual,-semi-automatic-and-automatic-tool-change). Requires machine to be homed.
 The controlled point \(tool tip\) will be moved to the original position after touch off for modes 1 - 3.
 
 `$TPW` command is a shorthand for `T`ool `P`robe `W`orkpiece. This command is only available in mode 1 and 2 and when a tool change is pending.
@@ -273,7 +273,7 @@ $341=\<n\> : Manual tool change mode, default value 0.
 1: Manual touch off. Initial move to linear axis home position for tool change, manual or automatic touch off with $TPW command.
 2: Manual touch off @ G59.3. Initial move to linear axis home position then to G59.3 position for tool change, manual or automatic touch off with $TPW command.
 3: Manual touch off @ G59.3. Initial move to linear axis home position for tool change then to G59.3 position for automatic touch off.
-4: Ignore `M6`.
+4: Ignore M6.
 </pre>
 
 _Note:_ Mode 1 and 2 requires initial tool offset set when `$TPW` command is used for touch off. In mode 2 a successful touch off will automatically 
