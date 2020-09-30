@@ -36,6 +36,6 @@ A new conditional compilation statement `COMPATIBILITY_LEVEL` has been added to 
 
 `COMPATIBILITY_LEVEL 10` - in addition to level 2 this disables support for extra coordinate systems (G59.1, G59.2 and G59.3) as well as some `$G` report extensions.
 
-See [Compatiblity levels](Compatibility-level.md) for further details.
+See [Compatiblity levels](Compatibility-level) for further details.
 
 Changes will be made to this workaround if required.
