@@ -24,7 +24,7 @@ For safety reasons this must be deasserted, i.e. connected to ground if the defa
 
 * New settings
 
-Many of the configuration settings done by modifying #define statements in the source code has been made available as   $xx-settings to make it easier for the end-user to configure the behaviour. This may break some senders.
+Many of the configuration settings done by modifying #define statements in the source code has been made available as `$xx`settings to make it easier for the end-user to configure the behaviour. This may break some senders.
 
 ### Workaround
 
@@ -35,5 +35,7 @@ A new conditional compilation statement `COMPATIBILITY_LEVEL` has been added to 
 `COMPATIBILITY_LEVEL 2` - in addtion to level 1 this disables new `$$`-settings as well. Change `#define` statements in [defaults.h](https://github.com/terjeio/grblHAL/blob/master/grbl/defaults.h) to set default values for these instead.
 
 `COMPATIBILITY_LEVEL 10` - in addition to level 2 this disables support for extra coordinate systems (G59.1, G59.2 and G59.3) as well as some `$G` report extensions.
+
+See [Compatiblity levels](Compatibility-level.md) for further details.
 
 Changes will be made to this workaround if required.
