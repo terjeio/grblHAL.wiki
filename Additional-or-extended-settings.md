@@ -8,7 +8,7 @@ Datatypes:
 <coolant mask> = bitmask where bit 0 = flood, 1 = mist
 <spindle mask> = bitmask where bit 0 = spindle on, 1 = spindle ccw
 <control mask> = bitmask where bit 0 = reset, 1 = feed hold, 2 = cycle start, 3 = safety door, 4 = block delete, 5 = stop disable, 6 = e-stop, 7 = probe connected
-<report mask> = bitmask where bit 0 = machine_position, 1 = buffer_state, 2 = line_numbers, 3 = feed_speed, 4 = pin_state, 5 = work_coord_offset, 6 = overrides, 7 = probe_coordinates, 8 = sync_on_wco_change, 9 = parser_state, 10 = alarm_substate
+<report mask> = bitmask where bit 0 = machine_position, 1 = buffer_state, 2 = line_numbers, 3 = feed_speed, 4 = pin_state, 5 = work_coord_offset, 6 = overrides, 7 = probe_coordinates, 8 = sync_on_wco_change, 9 = parser_state, 10 = alarm_substate, 11 - run substate
 ```
 
 $10=\<report mask\> default from `INVERT_CONTROL_PIN_MASK`.
@@ -273,6 +273,7 @@ $341=\<n\> : Manual tool change mode, default value 0.
 1: Manual touch off. Initial move to linear axis home position for tool change, manual or automatic touch off with $TPW command.
 2: Manual touch off @ G59.3. Initial move to linear axis home position then to G59.3 position for tool change, manual or automatic touch off with $TPW command.
 3: Manual touch off @ G59.3. Initial move to linear axis home position for tool change then to G59.3 position for automatic touch off.
+4: Ignore `M6`.
 </pre>
 
 _Note:_ Mode 1 and 2 requires initial tool offset set when `$TPW` command is used for touch off. In mode 2 a successful touch off will automatically 
@@ -286,6 +287,8 @@ Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an ac
 
 $344=\<n\> : Probing seek feed rate, default 200 mm/min.  
 Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an initial tool offset. If successful tool is backed off a bit and probing is redone with the slow feed rate from $343.  
+
+$344=\<n\> : Probing seek feed rate, default 200 mm/min.  
 
 ---
 2020-08-05

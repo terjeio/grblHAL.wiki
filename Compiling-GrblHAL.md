@@ -1,5 +1,3 @@
-## Compiling GrblHAL
-
 ### Preparation
 
 Since a lot of code is shared between the different drivers a bit of copying of files is needed before a driver project is imported into the IDE.
@@ -22,7 +20,7 @@ Files involved are:
 * _`my_machine.h`_ - for driver specific options such as which board to compile for and for enabling driver features. Note that a few drivers do not have this file available.
 * _`grbl/config.h`_ - for options common to all drivers.
 
-These two are normally the files most end users need to modify, at least _`my_machine.h`_ should be checked and possibly changed for which board map to use.
+These two are normally the files most end users need to modify, at least _`my_machine.h`_ should be checked and possibly changed for which board map to use as a minimum.
 
 * _`*_map.h`_ - files for board pin assignments etc. 
 
@@ -39,7 +37,8 @@ These files should normally not be changed by end users.
 __NOTE:__ Before starting, delete prior GrblHAL library installations from the Arduino IDE. Otherwise, you'll have compiling issues!  
 
 On a Mac, Arduino libraries are located in _`~/My Documents/Arduino/libraries/`_.  
-On Windows, it's in My Documents\Arduino\libraries. On Linux (Ubuntu), it's in _`/usr/share/arduino/libraries`_
+On Windows, it's in _`My Documents\Arduino\libraries`_.  
+On Linux (Ubuntu), it's in _`/usr/share/arduino/libraries`_
 
 In the examples below replace _xxx_ with the driver name you want to compile for.  
 

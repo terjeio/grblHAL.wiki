@@ -17,10 +17,13 @@ This mode is similar to mode 1 above, the difference is a move to the G59.3 offs
 * __Automatic touch off @ G59.3 \(3\)__  
 Again similar to mode 1 above, the difference is when the cycle start command is issued an automatic tool touch off is performed on the tool sensor at the G59.3 offsets.
 
+* __Ignore \(4\)__  
+Record the tool number and ignore `M6`.
+
 * __Automatic tool change \(ATC\)__  
 This mode is fully transparent to the sender and is driver/plugin specific. Currently there are no publicly available implementations, however I am experimenting with a low cost version for my mini mill that I might publish later as a separate project.
 
-__Note:__ Mode 1 - 3 is available from build 20200805. [Setting](Additional-or-extended-settings.md#Manual-tool-change-settings) `$341` is used to set the mode and settings `$342` - `$344` for probing distance and feed rates. 
+__Note:__ Mode 1 - 3 is available from build 20200805, mode 4 from build 20200929. [Setting](Additional-or-extended-settings.md#Manual-tool-change-settings) `$341` is used to set the mode and settings `$342` - `$344` for probing distance and feed rates. 
 
 __Note:__ Automatic touch off mode and the `$TPW` command requires an initial tool length offset to be established before use. This can be done by manually issuing a tool change command for the first tool and then setting the offset by issuing a `$TLR` system command.
 
@@ -37,4 +40,4 @@ When a `M6` command is executed by grblHAL it will change its state to `Tool` an
 When the tool change acknowledge is received by grblHAL it will make a copy of the current input stream buffer, flush it and accept new commands. Motion commands except jogging is not allowed and will return error 40 as long as the tool change is pending. When the tool change is completed a cycle start command is issued by the sender \(or via the cycle start control signal\) upon which the saved buffer will be reinstated and normal processing restored.
 
 ---
-2020-08-05
+2020-09-29
