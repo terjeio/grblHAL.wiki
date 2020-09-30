@@ -22,7 +22,7 @@ It can used to disable new features in grblHAL that may cause some senders to be
 | Additional \(missing\) `$G` reports     | * | * | * |   |   |   |   |   |   |   |    | 
 | `$I` - `OPT:` number of tools in table  | * |   |   |   |   |   |   |   |   |   |    |
 | `$I` - `NEWOPT:`                        | * |   |   |   |   |   |   |   |   |   |    |
-| Allow extended legazy $-settings<sup>2</sup>   | * | * |   |   |   |   |   |   |   |   |    | 
+| Allow extended legacy $-settings<sup>2</sup>   | * | * |   |   |   |   |   |   |   |   |    | 
 | `$$` reports new $-settings<sup>3</sup> | * | * |   |   |   |   |   |   |   |   |    | 
 
 <sup>1</sup> This is a safety measure, legacy grbl will happily continue executing queued gcode commands even if an error is raised. This is dangerous and pretty much restricts the sender to sending one command at a time and check for errors before sending the next. With this feature enabled a more agressive approach to streaming can be implemented that utilizes the input buffer efficiently. Note: A `$`-command or a blank line will clear any error.
