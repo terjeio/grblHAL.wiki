@@ -1,5 +1,7 @@
 It is possible to use the Eclipse editor to develop code for Arduino targeted drivers.
-This is a walktrough of howto for Windows and the iMRX1062 driver for Teensy 4.x. The same process can be used for the Due and MKRZERO.
+This is a walktrough of howto for Windows and the iMRX1062 driver for Teensy 4.x.  
+
+The same process can be used for the Due and MKRZERO, Eclipse project folder names for these are _Driver SAM3X8E_ and _Driver SAMD21_ respectively.
 
 Download and install [Eclipse IDE for C/C++ Developers](https://www.eclipse.org/downloads/packages/).
 
@@ -24,7 +26,7 @@ Create a folder in the Eclipse workspace folder and name it _Driver Teensy4_.
 * correct path variables that does not match your environment and press _Apply and Close_
 * right click on the _Driver Teensy4_ project and select _Index > Rebuild_. Note that sometimes when changing the configuration it may be necessary to repeat this.
 
-If this went well the Eclispe editor can now be used and you can enjoy syntax coloring, code not compiled in the current configuration with grey background, tooltips, autocomplete and other goodies.
+If this went well the Eclipse editor can now be used and you can enjoy syntax coloring, code not compiled in the current configuration with grey background, tooltips, autocomplete and other goodies.
 
 3. I still use the Arduino IDE for compilation and upload, we have to trick it to use the source files from the grblHAL source like we did for Eclipse:
 
@@ -33,7 +35,7 @@ If this went well the Eclispe editor can now be used and you can enjoy syntax co
 * delete the contents of the _library\grblHAL_Teensy4\src_ folder.
 
 Then drag and drop in the same way you did to the Eclipse _Driver Teensy4_ project folder:
-* all files in the _IMXRT1062\grblHAL_Teensy4\src_ folder. Do not drag and drop any folders!
+* all files in the _IMXRT1062\grblHAL_Teensy4\src_ folder except files starting with `.`. Do not drag and drop any folders!
 * the _grbl_ folder.
 * all plugin folders listed in the _IMXRT1062\grblHAL_Teensy4\src_ folder from the _plugins_ folder.
 
@@ -42,4 +44,4 @@ Then drag and drop in the same way you did to the Eclipse _Driver Teensy4_ proje
 5. If you cloned grblHAL it is now possible to push from the grblHAL folder as all file changes is still stored there.
 
 ---
-2020-10-08
+2020-10-09
