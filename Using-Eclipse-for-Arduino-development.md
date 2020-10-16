@@ -22,7 +22,7 @@ Create a folder in the Eclipse workspace folder and name it _Driver Teensy4_.
 2. Start Eclipse and select the workspace folder you created above.
 
 * import the _Driver Teensy4_ project with _File > Open Projects from File System..._.
-* rigth click on the newly imported _Driver Teensy4_ project and select _Properties_ from the menu then _Resource > Linked Resources_ in the Properties dialog.
+* right click on the newly imported _Driver Teensy4_ project and select _Properties_ from the menu then _Resource > Linked Resources_ in the Properties dialog.
 * correct path variables that does not match your environment and press _Apply and Close_
 * right click on the _Driver Teensy4_ project and select _Index > Rebuild_. Note that sometimes when changing the configuration it may be necessary to repeat this.
 

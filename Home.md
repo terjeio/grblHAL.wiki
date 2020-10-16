@@ -4,7 +4,7 @@ GrblHAL is a rewrite of grbl1.1 aimed at 32-bit processors. A hardware abstracti
 
 This approach has resulted in a "clean" grbl core that is not "contaminated" by any processor/hardware specific code. Changes/bug fixes to the core are thus instantly available to all drivers, there should be no need to touch it for updates...
 
-More than 10 drivers for a range of processors are currently available, these with varying functionality depending on available resources like number of GPIO pins and processor peripherals. The driver "tell" the core about what is available via the HAL structure and the core adjusts itself accordingly. Writing additional drivers is relatively easy ase there is no need to tinker with the core - a driver might be implemented in a single separate file.
+More than 13 drivers for a range of processors are currently available, these with varying functionality depending on available resources like number of GPIO pins and processor peripherals. The driver "tell" the core about what is available via the HAL structure and the core adjusts itself accordingly. Writing additional drivers is relatively easy ase there is no need to tinker with the core - a driver might be implemented in a single separate file.
 
 The use of function pointers has some nice (side)effects, one is that the driver can change pointers to point different code dynamically. One example is stream handling: normally the driver provides the standard serial stream for communication, but may change this on the fly to eg. instead read data from a SD card. This can also be used to provide additional streams such as over BlueTooth, Wifi or Telnet - all with no changes to the core.
 
