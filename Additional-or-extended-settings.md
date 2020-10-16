@@ -98,27 +98,28 @@ $49=\<axis mask\> : default 0.
 Axis priority for homing lowest numbered executed first, number of available settings is same as number of supported axes.
 Replaces #define HOMING_CYCLE_0 etc.
 
-$50=\<float\> : default driver dependent.  
+<a name="jogging"></a>
+$50=\<float\> : default plugin dependent.  
 Jogging step speed in mm/min. Not used by core, indended use by driver and/or sender.
 Senders may query this for keyboard jogging modified by CTRL key.
 
-$51=\<float\> : default driver dependent.  
+$51=\<float\> : default plugin dependent.  
 Jogging slow speed in mm/min. Not used by core, indended use by driver and/or sender.
 Senders may query this for keyboard jogging.
 
-$52=\<float\> : default driver dependent.  
+$52=\<float\> : default plugin dependent.  
 Jogging fast speed in mm/min. Not used by core, indended use by driver and/or sender.
 Senders may query this for keyboard jogging modified by SHIFT key.
 
-$53=\<float\> : default driver dependent.  
+$53=\<float\> : default plugin dependent.  
 Jogging step distance in mm. Not used by core, indended use by driver and/or sender.
 Senders may query this for keyboard jogging modified by CTRL key.
 
-$54=\<float\> : default driver dependent.  
+$54=\<float\> : default plugin dependent.  
 Jogging slow distance in mm. Not used by core, indended use by driver and/or sender.
 Senders may query this for keyboard jogging.
 
-$55=\<float\> : default driver dependent.  
+$55=\<float\> : default plugin dependent.  
 Jogging fast distance in mm. Not used by core, indended use by driver and/or sender.
 Senders may query this for keyboard jogging modified by SHIFT key.
 
@@ -291,4 +292,4 @@ Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an in
 $344=\<n\> : Probing seek feed rate, default 200 mm/min.  
 
 ---
-2020-08-05
+2020-10-16
