@@ -23,7 +23,7 @@ Record the tool number and ignore `M6`.
 * __Automatic tool change \(ATC\)__  
 This mode is fully transparent to the sender and is driver/plugin specific. Currently there are no publicly available implementations, however I am experimenting with a low cost version for my mini mill that I might publish later as a separate project.
 
-__Note:__ Mode 1 - 3 is available from build 20200805, mode 4 from build 20200929. [Setting](Additional-or-extended-settings.md#Manual-tool-change-settings) `$341` is used to set the mode and settings `$342` - `$344` for probing distance and feed rates. 
+__Note:__ Mode 1 - 3 is available from build 20200805, mode 4 from build 20200929. [Setting](Additional-or-extended-settings#Manual-tool-change-settings) `$341` is used to set the mode and settings `$342` - `$344` for probing distance and feed rates. 
 
 __Note:__ Automatic touch off mode and the `$TPW` command requires an initial tool length offset to be established before use. This can be done by manually issuing a tool change command for the first tool and then setting the offset by issuing a `$TLR` system command.
 
