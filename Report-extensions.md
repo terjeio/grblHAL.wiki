@@ -84,10 +84,14 @@ Since some of the elements are only sent on changes an additional real time requ
 
 __NOTE__: Drivers and/or plugins may extend this report with additional elements. Senders should be able to handle that, as a minimum by ignoring them.
 
-#### `$I` or `$I+` info report extensions:
+#### Controller information extensions
+
+`$I` response:
 
 Number of supported axes and tool table entries added to the first line:  
 `[OPT:<options>,<block buffer size>,<RX buffer size>{,<number of axes>{,<number of tool table entries>}}]`
+
+`$I+` extended response adds these tags:
 
 A second line of options is added:  
 `[NEWOPT:<comma separated list>]`
@@ -131,6 +135,8 @@ etc. for each plugin deciding to report itself.
 
 #### Parser state report extensions
 
+`$G` response:
+
 `[GC:<parser state>]`
 
 Some missing from legacy grbl and new gcodes added, these are:
@@ -142,6 +148,8 @@ A new setting flag has been added to `$10` for pushing this report on changes \(
 __NOTE:__ Further codes may be added to this list as they become supported.
 
 #### NGC parameters report extensions
+
+`$#` response:
 
 Offsets for `G59.1`, `G59.2` and `G59.3` has been added.
 

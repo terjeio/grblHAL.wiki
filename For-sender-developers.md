@@ -25,7 +25,7 @@ Some alarm states, hold, door and tool change state blocks regular commands, if 
 
 If alarm state is reported then the alarm code is added as a substate to `Alarm`, e.g. `Alarm:1`. If alarm code 1, 2 and 10 \(new - estop\) is detected then the controller is in locked state \(due to a critical event\) and not able to respond to anything but real time report requests. A soft reset should be then attempted\(?\).
 
-Other alarm substates and states allows at least `$`-commands and the sender can proceed to configure itself, typically by requesting an [extended $I report](Report-extensions#realtime-report) with `$I+` to determine what the controller is capable of.
+Other alarm substates and states allows at least `$`-commands and the sender can proceed to configure itself, typically by requesting an [extended $I report](Report-extensions#controller-information-extensions) with `$I+` to determine what the controller is capable of.
 
 
 #### Legacy protocol
