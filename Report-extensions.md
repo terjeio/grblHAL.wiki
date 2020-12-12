@@ -9,9 +9,9 @@
 | \|               | Used within < > as a separator for allowed literal values. |
 
 <a name="realtime"></a>
-#### Realtime report
+### Realtime report
 
-`[<Idle|Run|Hold|Jog|Alarm|Door|Check|Home|Sleep|Tool>{:<substatus>}|<WPos:|MPos:><axis positions>{|Bf:<block buffers free>,<RX characters free>}{|Ln:<line number>}{|FS:<feed rate>,<programmed rpm>{,<actual rpm>}}{|PN:<signals>}{|WCO:<axis offsets>}{|WCS:G<coordinate system>}{|Ov:<overrides>}{|A:<accessory status>{|MPG:<0|1>}{|H:<0|1>{,<axis bitmask>}}{|D:<0|1>}{|Sc:<axisletters>}{|TLR:<0|1>}]`
+`[<Idle|Run|Hold|Jog|Alarm|Door|Check|Home|Sleep|Tool>{:<substatus>}|<WPos:|MPos:><axis positions>{|Bf:<block buffers free>,<RX characters free>}{|Ln:<line number>}{|FS:<feed rate>,<programmed rpm>{,<actual rpm>}}{|PN:<signals>}{|WCO:<axis offsets>}{|WCS:G<coordinate system>}{|Ov:<overrides>}{|A:<accessory status>}{|MPG:<0|1>}{|H:<0|1>{,<axis bitmask>}}{|D:<0|1>}{|Sc:<axisletters>}{|TLR:<0|1>}]`
 
 A new status, `Tool` has been added for the [tool change protocol](Manual-tool-change-protocol).
 
@@ -23,7 +23,7 @@ Optional substatuses can be added to some statuses depending on `$10` setting fl
 `1` - feed hold pending. A feed hold issued during a spindle synchronized motion will be delayed until this is finished. Until then this substate will be added.  
 `2` - is probing motion.
 
-`Alarm{:<alarm code>}` - current alarm code.
+`Alarm{:<alarm code>}` - current alarm code. Note that is is always added starting from build 20201212 if alarm code is > 0 and the report is requested by sending `0x87`.
 
 Enhanced element `|PN:<signals>`  
 `<signals>` is a string containing any of the following letters:
@@ -84,6 +84,10 @@ Since some of the elements are only sent on changes an additional real time requ
 
 __NOTE__: Drivers and/or plugins may extend this report with additional elements. Senders should be able to handle that, as a minimum by ignoring them.
 
+### Other request responses or push messages
+
+__NOTE__: all request responses are delimited with \(ends with\) `ok` after the last line.
+
 #### Controller information extensions
 
 `$I` response:
@@ -113,6 +117,7 @@ ES - E-stop signal available.
 PC - Probe connected signal/handling available.
 MPG - MPG mode available (via secondary UART input).
 ENUMS - code enumerations are available.
+ODO - odometer data is available.
 ```
 
 A third line with firmware name added:  
@@ -132,6 +137,7 @@ Optional plugin info, e.g.:
 [PLUGIN:KEYPAD v1.00]
 ```
 etc. for each plugin deciding to report itself.
+
 
 #### Parser state report extensions
 
@@ -180,7 +186,7 @@ Since grblHAL supports plugins and driver specific extensions it will be hard to
 
 #### Alarm codes
 
-Alarms can be enumerated with the `$EA` system command. Response is  a line for each alarm
+Alarms can be enumerated with the `$EA` system command. Response is a line for each alarm.
 
 `[ALARMCODE:<code>|<message>|<description>]`
 
@@ -188,7 +194,7 @@ Alarms can be enumerated with the `$EA` system command. Response is  a line for 
 
 #### Error codes
 
-Alarms can be enumerated with the `$EA` system command. Response is  a line for each alarm
+Alarms can be enumerated with the `$EA` system command. Response is  a line for each alarm.
 
 `[ERRORCODE:<code>|<message>|<description>]`
 
@@ -196,7 +202,7 @@ Alarms can be enumerated with the `$EA` system command. Response is  a line for 
 
 #### Settings
 
-Alarms can be enumerated with the `$ES` system command. Response is  a line for each alarm
+Alarms can be enumerated with the `$ES` system command. Response is  a line for each alarm.
 
 `[SETTING:<id>|<group id>|<name>|{<unit>}|<data type>|{<format}]|{<min>}|{<max>}]`
 
@@ -204,7 +210,7 @@ Alarms can be enumerated with the `$ES` system command. Response is  a line for 
 * `<group id>` - id to setting group the setting belongs to, see below. For advanced settings handling.
 * `<name>` - name or short description of setting.
 * `<unit>` - optional unit for setting.
-* `<data type>` - name or short description of setting.
+* `<data type>` - code for data type, see below.
 * `<format>` - format string or comma separated list of allowed values/labels for data type 1, 2, and 3.
 * `<min>` - optional minimum value allowed.
 * `<max>` - optional maximum value allowed.
@@ -245,4 +251,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2020-12-09
+2020-12-12
