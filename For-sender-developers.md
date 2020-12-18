@@ -27,7 +27,6 @@ If alarm state is reported then the alarm code is added as a substate to `Alarm`
 
 Other alarm substates and states allows at least `$`-commands and the sender can proceed to configure itself, typically by requesting an [extended $I report](Report-extensions#controller-information-extensions) with `$I+` to determine what the controller is capable of.
 
-
 #### Legacy protocol
 
 Take whatever action you used to..
@@ -62,6 +61,28 @@ For improved error/alarm/settings code handling:
 
 The [real time report](Report-extensions#realtime-report) to has been expanded with several new elements.
 
+### Single character real-time commands.
+
+grblHAL does not support printable single character real-time commands when reading input for $-commands or messages.
+This is to allow these characters in string settings such as passwords, and to stop grbl acting strangely if they appear inside messages.
+However, this solution is not perfect as it depends on the stream input buffer only holding a single block \(or line\) of input at any time. 
+To overcome this additional top-bit set character versions has been made available:
+
+* `0x80` can be used instead of `?` for requesting a real-time report. Currently `0x05` \(`CTRL+E` - ASCII ENC\) can also be used.
+* `0x81` can be used instead of `~` for requesting cycle start.
+* `0x82` can be used instead of `!` for requesting feed hold.
+
+Additional command characters:
+
+* `0x83` can be used to request a [parser state report](Report-extensions#parser-state-report-extensions), this can be used as a shortcut for `$G`.
+* `0x87` can be used to request a complete real-time report including all elements sent on changes only. If alarm state is active the alarm code is added as a substate to the `Alarm` state.
+* `0x88` can be used to toggle the virtual optional stop switch, available when a physical switch is not available.
+* `0xA2` can be used to request a PID report when spindle sync is available \(currently debug mode only\).
+* `0xA3` is used to acknowledge a [tool change request](Manual-tool-change-protocol).
+* `0xA4` can be used to toggle the virtual optional probe connected switch, available when a physical switch is not available. NOTE: not yet functional!
+
+Support for these characters is indicated by the presence of `RT+` or `RT-` in the `NEWOPT` tag in the `$I` [response](Report-extensions#controller-information-extensions).
+
 ### Parser state
 
 The [parser state response](Report-extensions#parser-state-report-extensions) to the `$G` command has been expanded with the new G- and M-codes grblHAL supports as well as some missing from the original.
@@ -90,3 +111,4 @@ Similarly if "hard limits" is enabled together with "check hard limits at init" 
 Finally if "homing on startup" is enabled alarm state with alarm code 11 is entered and `Homing cycle required` is output. Unlike grbl it is not always possible to use a soft reset to exit this state before homing has been sucessfully completed as configured. This behaviour is dependent on settings.
 
 ---
+2020-12-18

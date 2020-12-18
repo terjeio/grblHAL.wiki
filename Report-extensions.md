@@ -101,24 +101,26 @@ A second line of options is added:
 `[NEWOPT:<comma separated list>]`
 
 `<comma separated list>` can contain any of the following values:
-```
-SD - SD Card streaming available.
-BT - Bluetooth streaming available.
-WIFI - Wi-Fi streaming available.
-ETH - Ethernet streaming available.
-TC - Manual tool change (M6) available.
-ATC - Automatic tool change (M6) available.
-LATHE - Lathe mode configured.
-SS - Spindle sync available.
-PID - PID log data available.
-OS - Optional stop signal/handling available.
-BD - Block delete signal/handling available.
-ES - E-stop signal available.
-PC - Probe connected signal/handling available.
-MPG - MPG mode available (via secondary UART input).
-ENUMS - code enumerations are available.
-ODO - odometer data is available.
-```
+
+`ATC` - Automatic tool change (M6) available.  
+`BD` - Block delete signal/handling available.  
+`BT` - Bluetooth streaming available.  
+`ENUMS` - code enumerations are available.  
+`ES` - E-stop signal available.  
+`ETH` - Ethernet streaming available.  
+`HOME` - Homing is enabled.  
+`LATHE` - Lathe mode configured.  
+`MPG` - MPG mode available (via secondary UART input).  
+`NOPROBE` - probe input not available.  
+`ODO` - odometer data is available.  
+`OS` - Optional stop signal/handling available.  
+`PC` - Probe connected signal/handling available.  
+`PID` - PID log data available.  
+`RT+` or `RT-` - Top bit set versions of printable real-time commands plus some additional ones are available.  
+`SD` - SD Card streaming available.  
+`SS` - Spindle sync available.  
+`TC` - Manual tool change (M6) available.  
+`WIFI` - Wi-Fi streaming available.
 
 A third line with firmware name added:  
 
@@ -251,4 +253,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2020-12-12
+2020-12-18
