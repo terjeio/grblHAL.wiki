@@ -4,7 +4,7 @@ When a grblHAL build is ready to test, a few changes to the Grbl Settings may be
 
 #### Input Controls
 
-Standard Grbl inputs are Safety Door, EStop, Cycle Start and Feed Hold.  These are typically controlled by switches. In order to encourage good anti-EMI practice, they default to Normally Closed (NC) inputs.  This means that grblHAL sees an unconnected pin as "on" and will perform the input pin's intended action. With EStop, for example, grblHAL will enter the EStop Alarm State. This prevents grblHAL from accepting all but a few commands.
+Standard Grbl inputs are Safety Door, EStop, Cycle Start and Feed Hold.  These are typically controlled by switches. In order to encourage good anti-EMI practice, they default to Normally Closed (NC) inputs.  This means that grblHAL sees an unconnected pin as "on" and performs the input pin's intended action. With EStop, for example, grblHAL will enter the EStop Alarm State. This prevents grblHAL from accepting all but a few commands.
 
 To resolve this and allow grblHAL to not start in the Alarm state, there are three options.
 * Install NC switches on the 4 inputs
