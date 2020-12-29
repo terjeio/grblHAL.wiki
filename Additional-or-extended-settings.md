@@ -6,7 +6,7 @@ Datatypes:
 <string> = ASCII string with some limitations for acceptable characters. To be revised.
 <axis mask> = bitmask where bit 0 = X, 1 = Y, 2 = Z, 3 = A...
 <coolant mask> = bitmask where bit 0 = flood, 1 = mist
-<spindle mask> = bitmask where bit 0 = spindle on, 1 = spindle ccw
+<spindle mask> = bitmask where bit 0 = spindle on, 1 = spindle ccw, 2 = spindle pwm
 <control mask> = bitmask where bit 0 = reset, 1 = feed hold, 2 = cycle start, 3 = safety door, 4 = block delete, 5 = stop disable, 6 = e-stop, 7 = probe connected
 <report mask> = bitmask where bit 0 = machine_position, 1 = buffer_state, 2 = line_numbers, 3 = feed_speed, 4 = pin_state, 5 = work_coord_offset, 6 = overrides, 7 = probe_coordinates, 8 = sync_on_wco_change, 9 = parser_state, 10 = alarm_substate, 11 - run substate
 ```
@@ -21,7 +21,7 @@ Bits 4 - 7 cannot be set with $14 when COMPATIBILITY_LEVEL > 1 or the driver doe
 $15=\<coolant mask\> default from `INVERT_COOLANT_FLOOD_PIN` and `INVERT_COOLANT_MIST_PIN`.  
 Invert coolant output signals.
 
-$16=\<spindle mask\> default from `INVERT_SPINDLE_ENABLE_PIN`.  
+$16=\<spindle mask\> default from `INVERT_SPINDLE_ENABLE_PIN`, `INVERT_SPINDLE_CCW_PIN` and `INVERT_SPINDLE_PWM_PIN`.  
 Invert spindle output signals.
 
 $17=\<control mask\> default from `DISABLE_CONTROL_PINS_PULL_UP_MASK`.  
@@ -292,4 +292,4 @@ Used in mode 1 and 2 when `$TPW` command is issued and in mode 3 to obtain an in
 $344=\<n\> : Probing seek feed rate, default 200 mm/min.  
 
 ---
-2020-10-16
+2020-12-29
