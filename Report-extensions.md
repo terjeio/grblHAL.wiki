@@ -196,7 +196,7 @@ Alarms can be enumerated with the `$EA` system command. Response is a line for e
 
 #### Error codes
 
-Alarms can be enumerated with the `$EA` system command. Response is  a line for each alarm.
+Error codes can be enumerated with the `$EA` system command. Response is a line for each alarm.
 
 `[ERRORCODE:<code>|<message>|<description>]`
 
@@ -204,7 +204,7 @@ Alarms can be enumerated with the `$EA` system command. Response is  a line for 
 
 #### Settings
 
-Alarms can be enumerated with the `$ES` system command. Response is  a line for each alarm.
+Settings can be enumerated with the `$ES` system command. Response is  a line for each alarm.
 
 `[SETTING:<id>|<group id>|<name>|{<unit>}|<data type>|{<format}]|{<min>}|{<max>}]`
 
@@ -253,4 +253,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2020-12-18
+2021-01-19
