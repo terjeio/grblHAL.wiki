@@ -11,7 +11,7 @@
 <a name="realtime"></a>
 ### Realtime report
 
-`[<Idle|Run|Hold|Jog|Alarm|Door|Check|Home|Sleep|Tool>{:<substatus>}|<WPos:|MPos:><axis positions>{|Bf:<block buffers free>,<RX characters free>}{|Ln:<line number>}{|FS:<feed rate>,<programmed rpm>{,<actual rpm>}}{|PN:<signals>}{|WCO:<axis offsets>}{|WCS:G<coordinate system>}{|Ov:<overrides>}{|A:<accessory status>}{|MPG:<0|1>}{|H:<0|1>{,<axis bitmask>}}{|D:<0|1>}{|Sc:<axisletters>}{|TLR:<0|1>}]`
+`[<Idle|Run|Hold|Jog|Alarm|Door|Check|Home|Sleep|Tool>{:<substatus>}|<WPos:|MPos:><axis positions>{|Bf:<block buffers free>,<RX characters free>}{|Ln:<line number>}{|FS:<feed rate>,<programmed rpm>{,<actual rpm>}}{|PN:<signals>}{|WCO:<axis offsets>}{|WCS:G<coordinate system>}{|Ov:<overrides>}{|A:<accessory status>}{|MPG:<0|1>}{|H:<0|1>{,<axis bitmask>}}{|D:<0|1>}{|Sc:<axisletters>}{|TLR:<0|1>}{|FW:<firmware>}]`
 
 A new status, `Tool` has been added for the [tool change protocol](Manual-tool-change-protocol).
 
@@ -32,7 +32,7 @@ Enhanced element `|PN:<signals>`
 `O` - probe disconnected, new  
 `X` - X limit switch asserted  
 `Y` - Y limit switch asserted  
-`Z` - Y limit switch asserted  
+`Z` - Z limit switch asserted  
 `A` - A limit switch asserted, new   
 `B` - B limit switch asserted, new  
 `C` - C limit switch asserted, new  
@@ -41,8 +41,10 @@ Enhanced element `|PN:<signals>`
 `H` - Feed hold switch asserted  
 `S` - Cycle start switch asserted  
 `E` - E-Stop switch asserted, new  
-`B` - Block delete switch asserted, new  
-`T` - Optional program stop switch asserted, new
+`L` - Block delete switch asserted, new  
+`T` - Optional program stop switch asserted, new  
+`W` - Motor warning, new  
+`M` - Motor fault, new
 
 Enhanced element `|A:<accessory status`  
 `<accessory status>` is a string containing any of the following letters:
@@ -79,6 +81,10 @@ New element `|Sc:<axisletters>` used to report which axes are scaled, only added
 New element `|TLR:<0|1>` used to report tool length reference offset status, only added on changes.  
 `0` - Not set.  
 `1` - Set.
+
+New element `|FW:<firmware>` used to report firmware type, only added to full report requested by `0x87`.
+
+This element is always reported as `|FW:grblHAL` and only when [COMPATIBILITY_LEVEL](Compatibility-level) is less than 2. Available from build 20210112.
 
 Since some of the elements are only sent on changes an additional real time request character, `0x87`, has been added for getting the complete status.
 
@@ -253,4 +259,4 @@ Setting groups are hierachical and can be used for presenting settings in a grou
 `[SETTINGGROUP:1|0|General]`
 
 ---
-2021-01-19
+2021-01-20
