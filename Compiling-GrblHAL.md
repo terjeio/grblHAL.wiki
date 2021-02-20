@@ -1,12 +1,6 @@
 ### Preparation
 
-Since a lot of code is shared between the different drivers a bit of copying of files is needed before a driver project is imported into the IDE.
-
 * Download the grblHAL code \(and unpack if as a .zip file\) to somewhere, if for an Eclipse based IDE typically outside your project workspace - if for Arduino it _has to be_ somewhere outside of your sketchbook folder.
-
-* Copy the contents of the root _`grbl`_ folder to the _`grbl`_ folder inside the folder for the driver you have chosen.
-
-* Copy the contents of the relevant plugins folders to the corresponding folders inside the folder for the driver you have chosen. Only the plugins you want to enable are needed. Do _not_ copy plugin folders that do not have a corresponding driver folder!
 
 ### Compile time configuration
 
@@ -95,4 +89,4 @@ __Note:__ Do _not_ change or delete existing symbols unless told so in the drive
 ![STM32 Symbols](images/STM32_Symbols.png)
 
 ---
-2020-08-26
+2020-01-20

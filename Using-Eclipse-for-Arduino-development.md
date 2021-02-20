@@ -16,8 +16,6 @@ Create a folder in the Eclipse workspace folder and name it _Driver Teensy4_.
 1. Drag and drop with right mouse button from the grblHAL source folder to the _Driver Teensy4_ folder just created and select _Drop here... > Symbolic link_ from the menu:
 
 * all files in the _IMXRT1062\grblHAL_Teensy4\src_ folder. Do not drag and drop any folders!
-* the _grbl_ folder.
-* all plugin folders listed in the _IMXRT1062\grblHAL_Teensy4\src_ folder from the _plugins_ folder.
 
 2. Start Eclipse and select the workspace folder you created above.
 
